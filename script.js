@@ -31,35 +31,7 @@ document.addEventListener("mousemove", function (event) {
 });
 
 
-/* This creates small temporary grass sprouts behind the cursor so the interaction feels like regrowth is being left behind. */
-const grassTrail = document.getElementById("grass-trail");
-
-let lastSproutTime = 0;
-
-document.addEventListener("mousemove", function (event) {
-    let now = Date.now();
-
-    if (now - lastSproutTime > 90) {
-        lastSproutTime = now;
-
-        let sprout = document.createElement("div");
-        sprout.className = "trail-sprout";
-
-        sprout.style.left = event.clientX + "px";
-        sprout.style.top = event.clientY + "px";
-
-        sprout.innerHTML = "<span></span><span></span><span></span>";
-
-        grassTrail.appendChild(sprout);
-
-        setTimeout(function () {
-            sprout.remove();
-        }, 2600);
-    }
-});
-
-
-/* This keeps each hover zone active for a while after the cursor leaves, making the plant reveal feel more permanent and organic. */
+/* This keeps each hover zone active for a while after the cursor leaves, making the plant reveal feel more like lingering regrowth. */
 const growthZones = document.querySelectorAll(".growth-zone");
 
 growthZones.forEach(function (zone) {
