@@ -1,4 +1,4 @@
-/* This fades out the intro text after the user begins moving through the experience. */
+/* This fades the intro text out shortly after the user begins interacting so they have time to read the opening message first. */
 const introText = document.getElementById("intro-text");
 
 let introHidden = false;
@@ -7,9 +7,13 @@ document.addEventListener("mousemove", function () {
 
     if (!introHidden) {
 
-        introText.classList.add("hidden");
-
         introHidden = true;
+
+        setTimeout(function () {
+
+            introText.classList.add("hidden");
+
+        }, 2800);
     }
 });
 
