@@ -49,7 +49,7 @@ body {
 }
 
 
-/ This softer muted subtext keeps the interface minimal and atmospheric. /
+/* Subtext becomes more subtle */
 .intro p {
     font-size: 1rem;
 
@@ -59,7 +59,7 @@ body {
 }
 
 
-/ This state fades the intro away once the user begins interacting with the environment. */
+/* Into text fades away once the user begins interacting with the environment. */
 .intro.hidden {
     opacity: 0;
 
