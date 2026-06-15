@@ -11,7 +11,7 @@ document.addEventListener("mousemove", function () {
         setTimeout(function () {
             introText.classList.add("hidden");
             revealCounter.classList.add("visible");
-        }, 3800);
+        }, 4800);
     }
 });
 
