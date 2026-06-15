@@ -1,3 +1,14 @@
+/* This sets a darker atmospheric background to create contrast against the glowing green hover effects. */
+body {
+    background: #111315;
+
+    overflow: hidden;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+}
+
 /* This creates a full interaction area where hidden hover zones reveal nature underneath the interface. */
 .growth-field {
     position: fixed;
