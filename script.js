@@ -1,9 +1,17 @@
-/* This fades out the intro text once the user begins interacting, shifting focus onto the interaction itself. */
+/* This fades out the intro text after the user begins moving through the experience. */
 const introText = document.getElementById("intro-text");
 
-document.body.onmousemove = function () {
-    introText.classList.add("hidden");
-};
+let introHidden = false;
+
+document.addEventListener("mousemove", function () {
+
+    if (!introHidden) {
+
+        introText.classList.add("hidden");
+
+        introHidden = true;
+    }
+});
 
 
 /* This tracks the glowing greenery effect to the cursor to create the feeling that nature is emerging around the user. */
