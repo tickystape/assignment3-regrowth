@@ -1,101 +1,249 @@
 /* Video References:
-https://www.youtube.com/watch?v=asMHYCnMb-Q Dynamic Plants Tutorial
+https://www.youtube.com/watch?v=asMHYCnMb-Q Dynamic Plants Tutorial, didn't end up using too much coz too complicated lol */
 
-/* This sets a darker atmospheric background to create contrast against the glowing green hover effects. */
+/* This sets the dark, quiet base for the prototype so the green growth stands out when uncovered. */
 body {
-    background: #111315;
-
+    min-height: 100vh;
     overflow: hidden;
-
+    background:
+        radial-gradient(circle at center, rgba(34, 197, 94, 0.08), transparent 35%),
+        #111315;
     color: white;
-
     font-family: Arial, sans-serif;
 }
 
-/* This keeps the opening text perfectly centered. */
+/* This keeps the opening text centered, subtle, and cinematic before the user begins exploring. */
 .intro {
     position: fixed;
-
     top: 50%;
     left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    text-align: center;
-
     z-index: 10;
 
-    transition:
-        opacity 1.2s ease,
-        transform 1.2s ease;
+    transform: translate(-50%, -50%);
+    text-align: center;
+
+    transition: opacity 1.2s ease, transform 1.2s ease;
 }
 
-
-/* Gradient title helps establish the organic visual identity of Regrowth immediately. */
 .intro h1 {
     font-size: clamp(4rem, 10vw, 8rem);
-
     letter-spacing: -0.06em;
-
     margin-bottom: 14px;
 
-    background: linear-gradient(
-        135deg,
-        #4ade80,
-        #22c55e,
-        #86efac
-    );
-
-    -webkit-background-clip: text; 
-
+    background: linear-gradient(135deg, #4ade80, #22c55e, #86efac);
+    -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-
-/* Subtext becomes more subtle */
 .intro p {
     font-size: 1rem;
-
-    color: rgba(255, 255, 255, 0.38);
-
+    color: rgba(255, 255, 255, 0.4);
     letter-spacing: 0.02em;
 }
 
-
-/* Into text fades away once the user begins interacting with the environment. */
 .intro.hidden {
     opacity: 0;
-
-    transform: translate(-50%, -54%);
+    transform: translate(-50%, -55%);
 }
 
-/* This creates a soft glowing greenery effect that follows the cursor, suggesting hidden life beneath the interface. */
+/* This soft cursor glow gives constant feedback and hints that the page can be explored. */
 #cursor-growth {
     position: fixed;
-
     width: 220px;
     height: 220px;
-
     border-radius: 50%;
 
     pointer-events: none;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(74, 222, 128, 0.18),
-            rgba(34, 197, 94, 0.08),
-            transparent 70%
-        );
-
-    filter: blur(35px);
-
     transform: translate(-50%, -50%);
+    z-index: 2;
 
-    z-index: 1;
-
-    transition:
-        width 0.3s ease,
-        height 0.3s ease;
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.16), rgba(34, 197, 94, 0.06), transparent 70%);
+    filter: blur(34px);
 }
 
+/* This full-screen layer holds the hidden hover zones. */
+.growth-field {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+}
+
+/* These hotspots are invisible so discovery happens through movement rather than visible buttons. */
+.growth-zone {
+    position: absolute;
+    width: 220px;
+    height: 180px;
+    cursor: crosshair;
+}
+
+.zone-one { left: 8%; top: 52%; }
+.zone-two { left: 26%; top: 26%; }
+.zone-three { left: 48%; top: 55%; }
+.zone-four { right: 18%; top: 32%; }
+.zone-five { right: 8%; bottom: 12%; }
+
+/* This patch starts hidden and grows into view on hover, making the interaction feel like uncovering nature. */
+.growth-patch {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+
+    width: 180px;
+    height: 150px;
+
+    transform: translateX(-50%) scale(0.4);
+    transform-origin: bottom center;
+
+    opacity: 0;
+    filter: blur(8px);
+
+    transition: opacity 0.8s ease, transform 1s ease, filter 1s ease;
+}
+
+.growth-zone:hover .growth-patch,
+.growth-zone.active .growth-patch {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateX(-50%) scale(1);
+}
+
+/* These grass blades use curved borders, which gives a natural shape without complex copied code. */
+.blade {
+    position: absolute;
+    bottom: 20px;
+
+    width: 48px;
+    height: 95px;
+
+    border-left: 5px solid #4ade80;
+    border-radius: 100% 0 0 0;
+
+    filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.5));
+    transform-origin: bottom center;
+
+    animation: sway 3s ease-in-out infinite;
+}
+
+.blade-one {
+    left: 38px;
+    transform: rotate(-32deg);
+}
+
+.blade-two {
+    left: 78px;
+    height: 125px;
+    transform: rotate(-8deg);
+}
+
+.blade-three {
+    left: 118px;
+    transform: rotate(28deg) scaleX(-1);
+}
+
+/* These leaf shapes add variety and make each revealed patch feel more organic. */
+.leaf {
+    position: absolute;
+    bottom: 52px;
+
+    width: 52px;
+    height: 28px;
+
+    border-radius: 80% 20% 80% 20%;
+    background: linear-gradient(135deg, #166534, #22c55e, #86efac);
+
+    filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.45));
+    transform-origin: center;
+}
+
+.leaf-one {
+    left: 48px;
+    transform: rotate(-28deg);
+}
+
+.leaf-two {
+    right: 38px;
+    bottom: 76px;
+    transform: rotate(28deg) scaleX(-1);
+}
+
+/* These moss circles create a soft ground layer so the plants feel connected to the surface. */
+.moss {
+    position: absolute;
+    bottom: 18px;
+
+    width: 64px;
+    height: 28px;
+
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.75), rgba(22, 101, 52, 0.25), transparent 70%);
+
+    filter: blur(1px) drop-shadow(0 0 12px rgba(74, 222, 128, 0.4));
+}
+
+.moss-one {
+    left: 42px;
+}
+
+.moss-two {
+    right: 38px;
+}
+
+/* These variations stop the five hotspots looking copied and make the page feel more natural. */
+.zone-two .growth-patch {
+    transform: translateX(-50%) scale(0.35) rotate(-8deg);
+}
+
+.zone-two:hover .growth-patch,
+.zone-two.active .growth-patch {
+    transform: translateX(-50%) scale(0.9) rotate(-8deg);
+}
+
+.zone-three .growth-patch {
+    transform: translateX(-50%) scale(0.35) rotate(8deg);
+}
+
+.zone-three:hover .growth-patch,
+.zone-three.active .growth-patch {
+    transform: translateX(-50%) scale(0.95) rotate(8deg);
+}
+
+.zone-four .growth-patch {
+    transform: translateX(-50%) scale(0.35) rotate(5deg);
+}
+
+.zone-four:hover .growth-patch,
+.zone-four.active .growth-patch {
+    transform: translateX(-50%) scale(0.9) rotate(5deg);
+}
+
+.zone-five .growth-patch {
+    transform: translateX(-50%) scale(0.35) rotate(-6deg);
+}
+
+.zone-five:hover .growth-patch,
+.zone-five.active .growth-patch {
+    transform: translateX(-50%) scale(0.85) rotate(-6deg);
+}
+
+/* This subtle animation keeps the growth alive without making the prototype technically unrealistic. */
+@keyframes sway {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -4px;
+    }
+}
+
+/* This improves the layout on smaller screens. */
+@media (max-width: 700px) {
+    .growth-zone {
+        width: 170px;
+        height: 150px;
+    }
+
+    .growth-patch {
+        scale: 0.85;
+    }
+}
