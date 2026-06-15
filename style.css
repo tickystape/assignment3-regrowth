@@ -358,3 +358,10 @@ body {
         transform: translateY(-40px) scale(1);
     }
 }
+
+/* This gradually changes the atmosphere as more nature is discovered. */
+body.more-growth {
+    background:
+        radial-gradient(circle at center, rgba(34, 197, 94, 0.16), transparent 42%),
+        #111315;
+}

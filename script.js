@@ -35,9 +35,13 @@ growthZones.forEach(function (zone) {
         zone.classList.add("active");
 
         if (!zone.classList.contains("revealed")) {
-            zone.classList.add("revealed");
-            revealedCount = revealedCount + 1;
-            revealCounter.textContent = revealedCount + " / " + growthZones.length + " revealed";
-        }
+    zone.classList.add("revealed");
+    revealedCount = revealedCount + 1;
+    revealCounter.textContent = revealedCount + " / " + growthZones.length + " revealed";
+
+    if (revealedCount >= 3) {
+        document.body.classList.add("more-growth");
+    }
+    }
     });
 });
