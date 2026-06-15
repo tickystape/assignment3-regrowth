@@ -200,7 +200,7 @@ body {
         transform 0.9s ease;
 }
 
-/* Reveals and enlarges the organic shapes when hovered, making a sort of blooming effect. */
+/* Reveals and enlarges the organic shapes when hovered, making sort of a blooming effect. */
 .growth-zone:hover::after {
     opacity: 1;
 
