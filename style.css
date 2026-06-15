@@ -207,3 +207,114 @@ body {
     transform: scale(1.3) rotate(18deg);
 }
 
+/* Hidden plant containers. They start invisible so the user has to discover them through hover. */
+.glow-plant {
+    position: absolute;
+    left: 50%;
+    bottom: 20%;
+
+    width: 120px;
+    height: 180px;
+
+    opacity: 0;
+
+    transform: translateX(-50%) scale(0.35);
+    transform-origin: bottom center;
+
+    transition:
+        opacity 0.8s ease,
+        transform 1s ease;
+}
+
+/* This reveals the plant slowly on hover, creating the feeling of regrowth emerging from the dark surface. */
+.growth-zone:hover .glow-plant {
+    opacity: 1;
+
+    transform: translateX(-50%) scale(1);
+}
+
+/* This creates the glowing main stem using a thin vertical gradient. */
+.stem {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+
+    width: 8px;
+    height: 135px;
+
+    transform: translateX(-50%);
+
+    border-radius: 999px;
+
+    background: linear-gradient(to top, #166534, #22c55e, #bbf7d0);
+
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.75);
+}
+
+/* These leaf shapes use rounded borders and rotation to imitate simple organic growth. */
+.leaf {
+    position: absolute;
+
+    width: 68px;
+    height: 34px;
+
+    border-radius: 100% 0 100% 0;
+
+    background: linear-gradient(135deg, #14532d, #22c55e, #86efac);
+
+    box-shadow: 0 0 16px rgba(74, 222, 128, 0.45);
+}
+
+.leaf-left {
+    left: 2px;
+    bottom: 58px;
+
+    transform: rotate(-28deg);
+}
+
+.leaf-right {
+    right: 2px;
+    bottom: 90px;
+
+    transform: rotate(28deg) scaleX(-1);
+}
+
+/* This small glowing head makes the plant feel closer to the glowing flower reference without making the code too complex. */
+.flower-head {
+    position: absolute;
+    left: 50%;
+    top: 18px;
+
+    width: 34px;
+    height: 34px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle, #dcfce7 0 20%, #86efac 35%, #22c55e 65%, transparent 70%);
+
+    box-shadow:
+        0 0 18px rgba(134, 239, 172, 0.9),
+        0 0 42px rgba(34, 197, 94, 0.45);
+}
+
+/* These size variations make each hover discovery feel slightly different while still keeping the visual system consistent. */
+.small-plant {
+    width: 95px;
+    height: 145px;
+}
+
+.small-plant .stem {
+    height: 105px;
+}
+
+.tall-plant {
+    width: 135px;
+    height: 220px;
+}
+
+.tall-plant .stem {
+    height: 170px;
+}
