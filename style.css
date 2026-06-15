@@ -111,39 +111,131 @@ body {
         #111315;
 }
 
-/* This wrapper hides the flowers until the user hovers, reinforcing the idea of uncovering hidden nature. */
-.flowers-wrapper {
+/* This full-screen field holds invisible hover zones so discovery comes from exploring the page. */
+.growth-field {
     position: fixed;
     inset: 0;
-    z-index: 2;
-
-    opacity: 0;
-    transition: opacity 1.4s ease;
-
-    pointer-events: auto;
+    z-index: 3;
 }
 
-/* Hovering over the page reveals the hidden plant system gradually. */
-.flowers-wrapper:hover {
-    opacity: 1;
+/* These invisible zones trigger growth and stay visually active briefly after hover through JavaScript. */
+.growth-zone {
+    position: absolute;
+    width: 34vmin;
+    height: 34vmin;
+    cursor: crosshair;
 }
 
-/* This positions the flower group near the bottom of the screen like growth emerging from below. */
-.flowers {
+.zone-one {
+    left: 12%;
+    top: 28%;
+}
+
+.zone-two {
+    left: 43%;
+    top: 42%;
+}
+
+.zone-three {
+    right: 13%;
+    top: 24%;
+}
+
+/* This scene container starts hidden and becomes visible when a hover zone is active. */
+.mini-scene {
     position: absolute;
     left: 50%;
-    bottom: -6vmin;
+    bottom: 0;
 
-    width: 80vmin;
-    height: 80vmin;
+    width: 38vmin;
+    height: 72vmin;
 
-    transform: translateX(-50%) scale(0.72);
+    transform: translateX(-50%) scale(0.7);
+    transform-origin: bottom center;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity 1s ease,
+        transform 1.2s ease,
+        filter 1.2s ease;
+
+    filter: blur(8px);
+}
+
+/* Hover and the active class both reveal the same growth, allowing it to remain visible after the cursor leaves. */
+.growth-zone:hover .mini-scene,
+.growth-zone.active .mini-scene {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    filter: blur(0);
+}
+
+/* These grass clumps add lower detail so the revealed areas feel grounded, not just like floating flowers. */
+.grass-clump {
+    position: absolute;
+    left: 50%;
+    bottom: 2vmin;
+
+    width: 26vmin;
+    height: 16vmin;
+
+    transform: translateX(-50%);
+}
+
+.grass-clump span {
+    position: absolute;
+    bottom: 0;
+
+    width: 1.2vmin;
+    height: 12vmin;
+
+    border-radius: 100% 100% 0 0;
+
+    background: linear-gradient(to top, #14532d, #22c55e, #86efac);
+
+    transform-origin: bottom center;
+
+    box-shadow: 0 0 1.6vmin rgba(74, 222, 128, 0.35);
+
+    animation: grass-sway 2.6s ease-in-out infinite;
+}
+
+.grass-clump span:nth-child(1) {
+    left: 15%;
+    height: 11vmin;
+    transform: rotate(-28deg);
+}
+
+.grass-clump span:nth-child(2) {
+    left: 32%;
+    height: 15vmin;
+    transform: rotate(-12deg);
+}
+
+.grass-clump span:nth-child(3) {
+    left: 50%;
+    height: 17vmin;
+}
+
+.grass-clump span:nth-child(4) {
+    left: 68%;
+    height: 14vmin;
+    transform: rotate(14deg);
+}
+
+.grass-clump span:nth-child(5) {
+    left: 84%;
+    height: 10vmin;
+    transform: rotate(28deg);
 }
 
 /* These main flower containers create slightly different plant positions and movement. */
 .flower {
     position: absolute;
-    bottom: 10vmin;
+    left: 50%;
+    bottom: 9vmin;
 
     transform-origin: bottom center;
 
@@ -151,23 +243,21 @@ body {
 }
 
 .flower--1 {
-    left: 35%;
+    transform: translateX(-50%) rotate(2deg);
     animation: moving-flower-1 4s linear infinite;
 }
 
 .flower--2 {
-    left: 52%;
-    transform: rotate(25deg);
+    transform: translateX(-50%) rotate(25deg) scale(0.88);
     animation: moving-flower-2 4s linear infinite;
 }
 
 .flower--3 {
-    left: 46%;
-    transform: rotate(-15deg);
+    transform: translateX(-50%) rotate(-15deg) scale(0.95);
     animation: moving-flower-3 4s linear infinite;
 }
 
-/* These are the flower heads. The original glowing centre and particle effects have been removed for a cleaner, more subtle look. */
+/* These flower heads keep the green glow from the reference while removing the bright white/gold centre. */
 .flower__leafs {
     position: relative;
     animation: blooming-flower 2s backwards;
@@ -185,7 +275,7 @@ body {
     animation-delay: 1.7s;
 }
 
-/* These petals use layered green gradients to keep the natural glow without the bright gold centre. */
+/* These petals use layered green gradients to make the plant feel luminous but still subtle. */
 .flower__leaf {
     position: absolute;
     bottom: 0;
@@ -232,9 +322,9 @@ body {
     opacity: 0.78;
 }
 
-/* These stems grow upward and connect the flowers to the hidden ground below. */
+/* These stems grow upward and connect the flowers to the hidden grass below. */
 .flower__line {
-    height: 60vmin;
+    height: 54vmin;
     width: 1.4vmin;
 
     background-image:
@@ -247,12 +337,12 @@ body {
 }
 
 .flower--1 .flower__line {
-    height: 70vmin;
+    height: 62vmin;
     animation-delay: 0.3s;
 }
 
 .flower--2 .flower__line {
-    height: 60vmin;
+    height: 50vmin;
     animation-delay: 0.8s;
 }
 
@@ -326,34 +416,111 @@ body {
     animation: blooming-leaf-left var(--fl-speed) 2s backwards;
 }
 
+/* This cursor grass follows the pointer so interaction feels like growth is happening beneath the user's movement. */
+#cursor-grass {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 90px;
+    height: 70px;
+
+    transform: translate(-50%, -85%);
+
+    pointer-events: none;
+
+    z-index: 4;
+
+    opacity: 0.72;
+}
+
+#cursor-grass span {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+
+    width: 4px;
+    height: 42px;
+
+    border-radius: 100% 100% 0 0;
+
+    background: linear-gradient(to top, rgba(20, 83, 45, 0), #22c55e, #bbf7d0);
+
+    transform-origin: bottom center;
+
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
+
+    animation: cursor-grass-sway 1.8s ease-in-out infinite;
+}
+
+#cursor-grass span:nth-child(1) {
+    transform: rotate(-34deg);
+}
+
+#cursor-grass span:nth-child(2) {
+    transform: rotate(-16deg);
+}
+
+#cursor-grass span:nth-child(3) {
+    height: 52px;
+}
+
+#cursor-grass span:nth-child(4) {
+    transform: rotate(16deg);
+}
+
+#cursor-grass span:nth-child(5) {
+    transform: rotate(34deg);
+}
+
 /* These animations keep the plants gently moving so the environment feels alive rather than static. */
 @keyframes moving-flower-1 {
     0%, 100% {
-        transform: rotate(2deg);
+        transform: translateX(-50%) rotate(2deg);
     }
 
     50% {
-        transform: rotate(-2deg);
+        transform: translateX(-50%) rotate(-2deg);
     }
 }
 
 @keyframes moving-flower-2 {
     0%, 100% {
-        transform: rotate(18deg);
+        transform: translateX(-50%) rotate(18deg) scale(0.88);
     }
 
     50% {
-        transform: rotate(14deg);
+        transform: translateX(-50%) rotate(14deg) scale(0.88);
     }
 }
 
 @keyframes moving-flower-3 {
     0%, 100% {
-        transform: rotate(-18deg);
+        transform: translateX(-50%) rotate(-18deg) scale(0.95);
     }
 
     50% {
-        transform: rotate(-20deg) rotateY(-10deg);
+        transform: translateX(-50%) rotate(-20deg) rotateY(-10deg) scale(0.95);
+    }
+}
+
+@keyframes grass-sway {
+    0%, 100% {
+        transform: rotate(var(--r, 0deg));
+    }
+
+    50% {
+        transform: rotate(calc(var(--r, 0deg) + 5deg));
+    }
+}
+
+@keyframes cursor-grass-sway {
+    0%, 100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.08;
     }
 }
 
