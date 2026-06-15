@@ -1,5 +1,6 @@
 /* This fades the intro text after the user begins interacting, giving them time to read the opening message first. */
 const introText = document.getElementById("intro-text");
+const revealCounter = document.getElementById("reveal-counter");
 
 let introHidden = false;
 
@@ -9,6 +10,7 @@ document.addEventListener("mousemove", function () {
 
         setTimeout(function () {
             introText.classList.add("hidden");
+            revealCounter.classList.add("visible");
         }, 1800);
     }
 });
@@ -23,8 +25,10 @@ document.addEventListener("mousemove", function (event) {
 });
 
 
-/* This keeps each revealed hotspot visible for a few seconds after hover, making the regrowth feel lingering. */
+/* This keeps each revealed hotspot visible and updates the counter when users discover new growth areas. */
 const growthZones = document.querySelectorAll(".growth-zone");
+
+let revealedCount = 0;
 
 growthZones.forEach(function (zone) {
     let timer;
@@ -32,6 +36,12 @@ growthZones.forEach(function (zone) {
     zone.addEventListener("mouseenter", function () {
         clearTimeout(timer);
         zone.classList.add("active");
+
+        if (!zone.classList.contains("revealed")) {
+            zone.classList.add("revealed");
+            revealedCount = revealedCount + 1;
+            revealCounter.textContent = revealedCount + " / " + growthZones.length + " revealed";
+        }
     });
 
     zone.addEventListener("mouseleave", function () {
