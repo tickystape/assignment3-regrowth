@@ -711,3 +711,85 @@ body {
         transform: translate(-50%, -110%) scale(0.7);
     }
 }
+
+/* This removes the grass elements because the cleaner flower-only reveal better suits the subtle prototype direction. */
+.grass-clump,
+#grass-trail,
+.trail-sprout {
+    display: none;
+}
+
+
+/* This makes each revealed flower smaller so the interaction feels subtle rather than overwhelming. */
+.mini-scene {
+    width: 20vmin;
+    height: 34vmin;
+
+    transform: translateX(-50%) scale(0.45);
+}
+
+
+/* This keeps the hover reveal smaller and more controlled once active. */
+.growth-zone:hover .mini-scene,
+.growth-zone.active .mini-scene {
+    transform: translateX(-50%) scale(0.62);
+}
+
+
+/* This reduces the overall flower scale and keeps the stems shorter. */
+.flower {
+    bottom: 4vmin;
+}
+
+.flowerline,
+.flower--1 .flowerline,
+.flower--2 .flowerline,
+.flower--3 .flowerline {
+    height: 24vmin;
+}
+
+.flowerleaf {
+    width: 4.8vmin;
+    height: 6.6vmin;
+}
+
+.flowerleaf--4 {
+    width: 4.8vmin;
+    height: 4.8vmin;
+}
+
+.flowerlineleaf {
+    --w: 4vmin;
+}
+
+
+/* These hotspots are spread across the page to create more moments of discovery. */
+.growth-zone {
+    width: 22vmin;
+    height: 22vmin;
+}
+
+.zone-one {
+    left: 9%;
+    top: 48%;
+}
+
+.zone-two {
+    left: 30%;
+    top: 32%;
+}
+
+.zone-three {
+    left: 52%;
+    top: 50%;
+}
+
+.zone-four {
+    right: 12%;
+    top: 31%;
+}
+
+.zone-five {
+    right: 25%;
+    bottom: 8%;
+}
