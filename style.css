@@ -1,0 +1,74 @@
+/* This creates a full interaction area where hidden hover zones reveal nature underneath the interface. */
+.growth-field {
+    position: fixed;
+    inset: 0;
+}
+
+
+/* These invisible hover zones are spread across the screen to encourage exploration and discovery. */
+.growth-zone {
+    position: absolute;
+
+    border-radius: 50%;
+
+    transition: 0.6s ease;
+
+    cursor: pointer;
+}
+
+
+/* This zone reveals soft moss-like growth in the upper-left area. */
+.zone-one {
+    top: 15%;
+    left: 12%;
+
+    width: 260px;
+    height: 260px;
+}
+
+
+/* This zone reveals brighter environmental growth near the center. */
+.zone-two {
+    top: 38%;
+    left: 42%;
+
+    width: 320px;
+    height: 320px;
+}
+
+
+/* This zone creates softer atmospheric growth near the lower right area. */
+.zone-three {
+    bottom: 18%;
+    right: 14%;
+
+    width: 240px;
+    height: 240px;
+}
+
+
+/* This zone helps balance interaction across the page layout. */
+.zone-four {
+    top: 62%;
+    left: 18%;
+
+    width: 220px;
+    height: 220px;
+}
+
+
+/* Hovering reveals subtle glowing organic colour beneath the dark digital environment. */
+.growth-zone:hover {
+    background:
+        radial-gradient(
+            circle,
+            rgba(74, 222, 128, 0.22),
+            rgba(34, 197, 94, 0.08),
+            transparent 70%
+        );
+
+    box-shadow:
+        0 0 80px rgba(74, 222, 128, 0.18);
+
+    transform: scale(1.08);
+}
