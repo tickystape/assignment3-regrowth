@@ -556,3 +556,158 @@ body {
 .not-loaded * {
     animation-play-state: paused !important;
 }
+
+
+/* This makes the hover zones lower and more connected to the ground so the flowers and grass feel like one scene. */
+.zone-one {
+    left: 18%;
+    top: 50%;
+}
+
+.zone-two {
+    left: 44%;
+    top: 48%;
+}
+
+.zone-three {
+    right: 18%;
+    top: 50%;
+}
+
+.mini-scene {
+    height: 58vmin;
+}
+
+.flower {
+    bottom: 8vmin;
+}
+
+.flower__line {
+    height: 42vmin;
+}
+
+.flower--1 .flower__line,
+.flower--2 .flower__line,
+.flower--3 .flower__line {
+    height: 42vmin;
+}
+
+
+/* This redesigns the static grass clumps so they curve like blades instead of looking like straight green lines. */
+.grass-clump span {
+    width: 5vmin;
+    height: 13vmin;
+
+    background: transparent;
+
+    border-left: 0.9vmin solid #4ade80;
+
+    border-radius: 100% 0 0 0;
+
+    box-shadow:
+        -0.6vmin 0 1.4vmin rgba(74, 222, 128, 0.35);
+}
+
+.grass-clump span:nth-child(1) {
+    left: 18%;
+    transform: rotate(-34deg);
+}
+
+.grass-clump span:nth-child(2) {
+    left: 35%;
+    transform: rotate(-18deg);
+}
+
+.grass-clump span:nth-child(3) {
+    left: 52%;
+    height: 16vmin;
+    transform: rotate(0deg);
+}
+
+.grass-clump span:nth-child(4) {
+    left: 68%;
+    transform: rotate(18deg) scaleX(-1);
+}
+
+.grass-clump span:nth-child(5) {
+    left: 84%;
+    transform: rotate(34deg) scaleX(-1);
+}
+
+
+/* This container holds the cursor trail sprouts without blocking hover interactions. */
+#grass-trail {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+
+/* These temporary sprouts are created by JavaScript and fade away after a short time. */
+.trail-sprout {
+    position: fixed;
+    width: 50px;
+    height: 45px;
+
+    transform: translate(-50%, -100%);
+
+    opacity: 0;
+
+    animation: sprout-life 2.6s ease forwards;
+}
+
+
+/* These small curved blades make the cursor trail feel more organic than straight lines. */
+.trail-sprout span {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+
+    width: 18px;
+    height: 36px;
+
+    background: transparent;
+
+    border-left: 4px solid #86efac;
+
+    border-radius: 100% 0 0 0;
+
+    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.65));
+}
+
+.trail-sprout span:nth-child(1) {
+    transform: rotate(-32deg);
+}
+
+.trail-sprout span:nth-child(2) {
+    height: 42px;
+    transform: rotate(0deg);
+}
+
+.trail-sprout span:nth-child(3) {
+    transform: rotate(32deg) scaleX(-1);
+}
+
+
+/* This animation makes each cursor sprout grow in, linger, then fade out. */
+@keyframes sprout-life {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -100%) scale(0.3);
+    }
+
+    20% {
+        opacity: 0.85;
+        transform: translate(-50%, -100%) scale(1);
+    }
+
+    75% {
+        opacity: 0.55;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -110%) scale(0.7);
+    }
+}
