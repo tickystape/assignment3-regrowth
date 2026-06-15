@@ -7,144 +7,85 @@
 
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="flowers.css">
 
     <script src="script.js" defer></script>
 </head>
 
-<body class="not-loaded">
+<body>
 
-    <!-- This intro text establishes the concept before the hidden hover interaction begins. -->
+    <!-- This intro gives the user a simple instruction before the hidden hover interaction begins. -->
     <section class="intro" id="intro-text">
         <h1>Regrowth</h1>
         <p>Hover to uncover the nature hidden beneath.</p>
     </section>
 
-    <!-- This soft glow follows the cursor so the page feels reactive and alive. -->
+    <!-- This glow follows the cursor to suggest that the surface is reacting to user movement. -->
     <div id="cursor-growth"></div>
 
-    <!-- This background layer gives the plant growth a dark atmospheric space to emerge from. -->
-    <div class="night"></div>
+    <!-- These invisible hover zones reveal simple CSS-made patches of regrowth. -->
+    <main class="growth-field">
 
-    <!-- These hidden hotspots reveal small ecosystems when hovered over. -->
-    <section class="growth-field">
-
-        <div class="growth-zone zone-one">
-            <div class="ecosystem ecosystem-one">
-                <div class="flower flower-one">
-                    <div class="flower__leafs">
-                        <div class="flower__leaf flower__leaf--1"></div>
-                        <div class="flower__leaf flower__leaf--2"></div>
-                        <div class="flower__leaf flower__leaf--3"></div>
-                        <div class="flower__leaf flower__leaf--4"></div>
-                    </div>
-                    <div class="flower__line">
-                        <div class="flower__line__leaf flower__line__leaf--1"></div>
-                        <div class="flower__line__leaf flower__line__leaf--2"></div>
-                        <div class="flower__line__leaf flower__line__leaf--3"></div>
-                        <div class="flower__line__leaf flower__line__leaf--4"></div>
-                    </div>
-                </div>
-
-                <div class="grass grass-left"></div>
-                <div class="grass grass-right"></div>
-                <div class="fern fern-front"></div>
+        <section class="growth-zone zone-one">
+            <div class="growth-patch">
+                <span class="blade blade-one"></span>
+                <span class="blade blade-two"></span>
+                <span class="blade blade-three"></span>
+                <span class="leaf leaf-one"></span>
+                <span class="leaf leaf-two"></span>
+                <span class="moss moss-one"></span>
+                <span class="moss moss-two"></span>
             </div>
-        </div>
+        </section>
 
-        <div class="growth-zone zone-two">
-            <div class="ecosystem ecosystem-two">
-                <div class="flower flower-two">
-                    <div class="flower__leafs">
-                        <div class="flower__leaf flower__leaf--1"></div>
-                        <div class="flower__leaf flower__leaf--2"></div>
-                        <div class="flower__leaf flower__leaf--3"></div>
-                        <div class="flower__leaf flower__leaf--4"></div>
-                    </div>
-                    <div class="flower__line">
-                        <div class="flower__line__leaf flower__line__leaf--1"></div>
-                        <div class="flower__line__leaf flower__line__leaf--2"></div>
-                        <div class="flower__line__leaf flower__line__leaf--3"></div>
-                        <div class="flower__line__leaf flower__line__leaf--4"></div>
-                    </div>
-                </div>
-
-                <div class="grass grass-left"></div>
-                <div class="grass grass-right"></div>
-                <div class="fern fern-front"></div>
+        <section class="growth-zone zone-two">
+            <div class="growth-patch">
+                <span class="blade blade-one"></span>
+                <span class="blade blade-two"></span>
+                <span class="blade blade-three"></span>
+                <span class="leaf leaf-one"></span>
+                <span class="leaf leaf-two"></span>
+                <span class="moss moss-one"></span>
+                <span class="moss moss-two"></span>
             </div>
-        </div>
+        </section>
 
-        <div class="growth-zone zone-three">
-            <div class="ecosystem ecosystem-three">
-                <div class="flower flower-three">
-                    <div class="flower__leafs">
-                        <div class="flower__leaf flower__leaf--1"></div>
-                        <div class="flower__leaf flower__leaf--2"></div>
-                        <div class="flower__leaf flower__leaf--3"></div>
-                        <div class="flower__leaf flower__leaf--4"></div>
-                    </div>
-                    <div class="flower__line">
-                        <div class="flower__line__leaf flower__line__leaf--1"></div>
-                        <div class="flower__line__leaf flower__line__leaf--2"></div>
-                        <div class="flower__line__leaf flower__line__leaf--3"></div>
-                        <div class="flower__line__leaf flower__line__leaf--4"></div>
-                    </div>
-                </div>
-
-                <div class="grass grass-left"></div>
-                <div class="grass grass-right"></div>
-                <div class="fern fern-front"></div>
+        <section class="growth-zone zone-three">
+            <div class="growth-patch">
+                <span class="blade blade-one"></span>
+                <span class="blade blade-two"></span>
+                <span class="blade blade-three"></span>
+                <span class="leaf leaf-one"></span>
+                <span class="leaf leaf-two"></span>
+                <span class="moss moss-one"></span>
+                <span class="moss moss-two"></span>
             </div>
-        </div>
+        </section>
 
-        <div class="growth-zone zone-four">
-            <div class="ecosystem ecosystem-four">
-                <div class="flower flower-one">
-                    <div class="flower__leafs">
-                        <div class="flower__leaf flower__leaf--1"></div>
-                        <div class="flower__leaf flower__leaf--2"></div>
-                        <div class="flower__leaf flower__leaf--3"></div>
-                        <div class="flower__leaf flower__leaf--4"></div>
-                    </div>
-                    <div class="flower__line">
-                        <div class="flower__line__leaf flower__line__leaf--1"></div>
-                        <div class="flower__line__leaf flower__line__leaf--2"></div>
-                        <div class="flower__line__leaf flower__line__leaf--3"></div>
-                        <div class="flower__line__leaf flower__line__leaf--4"></div>
-                    </div>
-                </div>
-
-                <div class="grass grass-left"></div>
-                <div class="grass grass-right"></div>
-                <div class="fern fern-front"></div>
+        <section class="growth-zone zone-four">
+            <div class="growth-patch">
+                <span class="blade blade-one"></span>
+                <span class="blade blade-two"></span>
+                <span class="blade blade-three"></span>
+                <span class="leaf leaf-one"></span>
+                <span class="leaf leaf-two"></span>
+                <span class="moss moss-one"></span>
+                <span class="moss moss-two"></span>
             </div>
-        </div>
+        </section>
 
-        <div class="growth-zone zone-five">
-            <div class="ecosystem ecosystem-five">
-                <div class="flower flower-two">
-                    <div class="flower__leafs">
-                        <div class="flower__leaf flower__leaf--1"></div>
-                        <div class="flower__leaf flower__leaf--2"></div>
-                        <div class="flower__leaf flower__leaf--3"></div>
-                        <div class="flower__leaf flower__leaf--4"></div>
-                    </div>
-                    <div class="flower__line">
-                        <div class="flower__line__leaf flower__line__leaf--1"></div>
-                        <div class="flower__line__leaf flower__line__leaf--2"></div>
-                        <div class="flower__line__leaf flower__line__leaf--3"></div>
-                        <div class="flower__line__leaf flower__line__leaf--4"></div>
-                    </div>
-                </div>
-
-                <div class="grass grass-left"></div>
-                <div class="grass grass-right"></div>
-                <div class="fern fern-front"></div>
+        <section class="growth-zone zone-five">
+            <div class="growth-patch">
+                <span class="blade blade-one"></span>
+                <span class="blade blade-two"></span>
+                <span class="blade blade-three"></span>
+                <span class="leaf leaf-one"></span>
+                <span class="leaf leaf-two"></span>
+                <span class="moss moss-one"></span>
+                <span class="moss moss-two"></span>
             </div>
-        </div>
+        </section>
 
-    </section>
+    </main>
 
 </body>
 </html>
