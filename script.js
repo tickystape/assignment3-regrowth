@@ -1,4 +1,4 @@
-/* This starts the plant animation shortly after loading so the scene does not appear too abruptly. */
+/* This starts the plant animations shortly after loading so the page does not appear too abruptly. */
 window.onload = function () {
     setTimeout(function () {
         document.body.classList.remove("not-loaded");
@@ -22,20 +22,44 @@ document.addEventListener("mousemove", function () {
 });
 
 
-/* This moves the glowing greenery effect and grass with the cursor to suggest nature emerging around the user. */
+/* This moves the soft green cursor glow around the page to suggest hidden growth beneath the surface. */
 const cursorGrowth = document.getElementById("cursor-growth");
-const cursorGrass = document.getElementById("cursor-grass");
 
 document.addEventListener("mousemove", function (event) {
     cursorGrowth.style.left = event.clientX + "px";
     cursorGrowth.style.top = event.clientY + "px";
-
-    cursorGrass.style.left = event.clientX + "px";
-    cursorGrass.style.top = event.clientY + "px";
 });
 
 
-/* This keeps each hover zone active for a while after the cursor leaves, making the reveal feel more like lingering regrowth. */
+/* This creates small temporary grass sprouts behind the cursor so the interaction feels like regrowth is being left behind. */
+const grassTrail = document.getElementById("grass-trail");
+
+let lastSproutTime = 0;
+
+document.addEventListener("mousemove", function (event) {
+    let now = Date.now();
+
+    if (now - lastSproutTime > 90) {
+        lastSproutTime = now;
+
+        let sprout = document.createElement("div");
+        sprout.className = "trail-sprout";
+
+        sprout.style.left = event.clientX + "px";
+        sprout.style.top = event.clientY + "px";
+
+        sprout.innerHTML = "<span></span><span></span><span></span>";
+
+        grassTrail.appendChild(sprout);
+
+        setTimeout(function () {
+            sprout.remove();
+        }, 2600);
+    }
+});
+
+
+/* This keeps each hover zone active for a while after the cursor leaves, making the plant reveal feel more permanent and organic. */
 const growthZones = document.querySelectorAll(".growth-zone");
 
 growthZones.forEach(function (zone) {
@@ -49,6 +73,6 @@ growthZones.forEach(function (zone) {
     zone.addEventListener("mouseleave", function () {
         timer = setTimeout(function () {
             zone.classList.remove("active");
-        }, 5000);
+        }, 6500);
     });
 });
