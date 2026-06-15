@@ -1,11 +1,3 @@
-/* This starts the plant animations shortly after loading so the scene does not appear too abruptly. */
-window.onload = function () {
-    setTimeout(function () {
-        document.body.classList.remove("not-loaded");
-    }, 1000);
-};
-
-
 /* This fades the intro text after the user begins interacting, giving them time to read the opening message first. */
 const introText = document.getElementById("intro-text");
 
