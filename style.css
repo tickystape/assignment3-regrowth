@@ -99,67 +99,52 @@ body {
         height 0.3s ease;
 }
 
-/* This creates the dark atmospheric background that makes the green organic growth stand out. */
+/* This creates the dark atmospheric background so the green growth feels hidden under the surface. */
 .night {
     position: fixed;
     inset: 0;
     z-index: 0;
 
     background:
-        radial-gradient(circle at 50% 85%, rgba(22, 101, 52, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(34, 197, 94, 0.12), transparent 38%),
         #111315;
 }
 
-
-/* This full-screen layer holds invisible hover zones for the user to discover. */
+/* This full-screen layer holds invisible hover zones so the user discovers growth by exploring. */
 .growth-field {
     position: fixed;
     inset: 0;
     z-index: 3;
 }
 
-
-/* These hover zones are invisible, making the interaction feel exploratory rather than like a visible menu. */
+/* These invisible hover zones trigger hidden plant patches without showing visible boxes. */
 .growth-zone {
     position: absolute;
-
     width: 24vmin;
     height: 24vmin;
-
     cursor: crosshair;
 }
 
-.zone-one {
-    left: 14%;
-    top: 48%;
-}
+.zone-one { left: 8%; top: 48%; }
+.zone-two { left: 28%; top: 28%; }
+.zone-three { left: 50%; top: 52%; }
+.zone-four { right: 15%; top: 26%; }
+.zone-five { right: 8%; bottom: 12%; }
 
-.zone-two {
-    left: 43%;
-    top: 38%;
-}
-
-.zone-three {
-    right: 16%;
-    top: 50%;
-}
-
-
-/* This mini scene contains both grass and a flower so each hotspot feels like one grounded patch of regrowth. */
+/* This scene starts hidden and becomes visible through hover or the active class added by JavaScript. */
 .mini-scene {
     position: absolute;
     left: 50%;
     bottom: 0;
 
-    width: 22vmin;
-    height: 38vmin;
+    width: 18vmin;
+    height: 30vmin;
 
-    transform: translateX(-50%) scale(0.35);
+    transform: translateX(-50%) scale(0.45);
     transform-origin: bottom center;
 
     opacity: 0;
-    filter: blur(7px);
-
+    filter: blur(8px);
     pointer-events: none;
 
     transition:
@@ -168,296 +153,178 @@ body {
         filter 1.2s ease;
 }
 
-
-/* Hover and active states both reveal the scene, allowing JavaScript to keep it visible after leaving. */
+/* This makes each hotspot linger after hover, supporting the idea of nature remaining after discovery. */
 .growth-zone:hover .mini-scene,
 .growth-zone.active .mini-scene {
     opacity: 1;
     filter: blur(0);
-    transform: translateX(-50%) scale(0.72);
+    transform: translateX(-50%) scale(0.8);
 }
 
+.scene-small {
+    transform: translateX(-50%) scale(0.35);
+}
 
-/* This grass clump grounds the flowers so they appear to grow from the surface instead of floating. */
-.grass-clump {
+.scene-tall {
+    transform: translateX(-50%) scale(0.5);
+}
+
+/* This creates long curved grass blades inspired by the CodePen reference, without rectangular grass blocks. */
+.long-grass {
     position: absolute;
     left: 50%;
     bottom: 0;
 
     width: 18vmin;
-    height: 9vmin;
+    height: 18vmin;
 
     transform: translateX(-50%);
 }
 
-
-/* These grass blades use curved borders rather than straight rectangles, making the grass feel more natural. */
-.grass-clump span {
+.long-grass::before,
+.long-grass::after {
+    content: "";
     position: absolute;
     bottom: 0;
 
-    width: 4vmin;
-    height: 9vmin;
+    width: 8vmin;
+    height: 18vmin;
 
-    background: transparent;
-
-    border-left: 0.75vmin solid #4ade80;
+    border-left: 0.9vmin solid #22c55e;
     border-radius: 100% 0 0 0;
 
-    box-shadow: -0.5vmin 0 1.3vmin rgba(74, 222, 128, 0.4);
-
-    transform-origin: bottom center;
-
-    animation: grass-sway 2.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 1.2vmin rgba(74, 222, 128, 0.55));
 }
 
-.grass-clump span:nth-child(1) {
-    left: 12%;
-    transform: rotate(-34deg);
+.long-grass::before {
+    left: 2vmin;
+    transform: rotate(-24deg);
 }
 
-.grass-clump span:nth-child(2) {
-    left: 30%;
-    height: 11vmin;
-    transform: rotate(-18deg);
+.long-grass::after {
+    right: 2vmin;
+    transform: rotate(24deg) scaleX(-1);
 }
 
-.grass-clump span:nth-child(3) {
-    left: 48%;
-    height: 12vmin;
-    transform: rotate(0deg);
+/* This fern shape adds denser layered foliage so the hotspot feels closer to the reference scene. */
+.fern {
+    position: absolute;
+    left: 50%;
+    bottom: 1vmin;
+
+    width: 1vmin;
+    height: 14vmin;
+
+    transform: translateX(-50%) rotate(-8deg);
+
+    background: linear-gradient(to top, transparent, #16a34a, #86efac);
+    border-radius: 999px;
+
+    filter: drop-shadow(0 0 1vmin rgba(34, 197, 94, 0.5));
 }
 
-.grass-clump span:nth-child(4) {
-    left: 66%;
-    height: 10vmin;
-    transform: rotate(18deg) scaleX(-1);
+.fern::before,
+.fern::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 1vmin;
+
+    width: 12vmin;
+    height: 13vmin;
+
+    transform: translateX(-50%);
+
+    background:
+        radial-gradient(ellipse at 30% 20%, #22c55e 0 18%, transparent 19%),
+        radial-gradient(ellipse at 70% 32%, #22c55e 0 18%, transparent 19%),
+        radial-gradient(ellipse at 28% 48%, #16a34a 0 18%, transparent 19%),
+        radial-gradient(ellipse at 72% 62%, #16a34a 0 18%, transparent 19%),
+        radial-gradient(ellipse at 35% 78%, #4ade80 0 16%, transparent 17%);
+
+    opacity: 0.9;
 }
 
-.grass-clump span:nth-child(5) {
-    left: 82%;
-    transform: rotate(34deg) scaleX(-1);
+.fern::before {
+    transform: translateX(-58%) rotate(-18deg);
 }
 
+.fern::after {
+    transform: translateX(-42%) rotate(18deg) scaleX(-1);
+}
 
-/* This positions the flower so it grows from inside the grass clump. */
+/* This flower is kept smaller so it feels like part of the plant patch instead of dominating the screen. */
 .flower {
     position: absolute;
     left: 50%;
-    bottom: 5vmin;
+    bottom: 8vmin;
 
+    width: 1vmin;
+    height: 19vmin;
+
+    transform: translateX(-50%) rotate(5deg);
     transform-origin: bottom center;
 
-    --fl-speed: 0.8s;
+    background:
+        linear-gradient(to top, transparent, #15803d, #86efac);
+
+    border-radius: 999px;
+
+    filter: drop-shadow(0 0 1.5vmin rgba(74, 222, 128, 0.5));
+
+    animation: plant-sway 4s ease-in-out infinite;
 }
 
-.flower--1 {
-    transform: translateX(-50%) rotate(2deg);
-    animation: moving-flower-1 4s linear infinite;
-}
-
-.flower--2 {
-    transform: translateX(-50%) rotate(18deg) scale(0.85);
-    animation: moving-flower-2 4s linear infinite;
-}
-
-.flower--3 {
-    transform: translateX(-50%) rotate(-15deg) scale(0.9);
-    animation: moving-flower-3 4s linear infinite;
-}
-
-
-/* This flower head keeps the reference’s organic form but removes the bright centre and particles. */
-.flower__leafs {
-    position: relative;
-
-    animation: blooming-flower 2s backwards;
-}
-
-
-/* These petals use green gradients and glow so the plants feel luminous without becoming too fantasy-like. */
-.flower__leaf {
+/* These pseudo-elements create the flower head and leaves using CSS shapes instead of images. */
+.flower::before {
+    content: "";
     position: absolute;
-    bottom: 0;
     left: 50%;
+    top: -4vmin;
 
-    width: 4.8vmin;
-    height: 6.6vmin;
+    width: 9vmin;
+    height: 7vmin;
 
-    border-radius: 51% 49% 47% 53% / 44% 45% 55% 69%;
+    transform: translateX(-50%);
 
-    background-image: linear-gradient(to top, #14532d, #22c55e, #bbf7d0);
+    background:
+        radial-gradient(ellipse at 25% 55%, #86efac 0 27%, transparent 28%),
+        radial-gradient(ellipse at 50% 28%, #bbf7d0 0 30%, transparent 31%),
+        radial-gradient(ellipse at 75% 55%, #4ade80 0 27%, transparent 28%),
+        radial-gradient(ellipse at 50% 78%, rgba(34, 197, 94, 0.7) 0 32%, transparent 33%);
 
-    transform-origin: bottom center;
-
-    opacity: 0.88;
-
-    box-shadow:
-        inset 0 0 1vmin rgba(255, 255, 255, 0.25),
-        0 0 1.5vmin rgba(74, 222, 128, 0.35);
+    filter: drop-shadow(0 0 1.5vmin rgba(74, 222, 128, 0.45));
 }
 
-.flower__leaf--1 {
-    transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg);
-}
-
-.flower__leaf--2 {
-    transform: translate(-50%, -4%) rotateX(40deg);
-}
-
-.flower__leaf--3 {
-    transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg);
-}
-
-.flower__leaf--4 {
-    width: 4.8vmin;
-    height: 4.8vmin;
-
-    transform-origin: bottom left;
-    transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
-
-    border-radius: 3vmin 6vmin 3vmin 3vmin;
-
-    background-image: linear-gradient(to top, #166534, #4ade80);
-    opacity: 0.78;
-}
-
-
-/* This stem connects the flower head to the grass, reinforcing the idea of one complete plant patch. */
-.flower__line {
-    height: 24vmin;
-    width: 0.9vmin;
-
-    background-image:
-        linear-gradient(to left, rgba(0, 0, 0, 0.25), transparent, rgba(255, 255, 255, 0.15)),
-        linear-gradient(to top, transparent 10%, #166534, #4ade80);
-
-    box-shadow: 0 0 1.2vmin rgba(34, 197, 94, 0.35);
-
-    animation: grow-flower-tree 4s backwards;
-}
-
-
-/* These smaller leaves add detail to the stem without overwhelming the subtle hotspot. */
-.flower__line__leaf {
-    --w: 4vmin;
-    --h: calc(var(--w) + 2vmin);
-
+.flower::after {
+    content: "";
     position: absolute;
-    top: 20%;
-    left: 90%;
+    left: 50%;
+    top: 5vmin;
 
-    width: var(--w);
-    height: var(--h);
+    width: 10vmin;
+    height: 9vmin;
 
-    border-top-right-radius: var(--h);
-    border-bottom-left-radius: var(--h);
+    transform: translateX(-50%);
 
-    background-image: linear-gradient(to top, rgba(22, 101, 52, 0.45), #22c55e);
+    background:
+        radial-gradient(ellipse at 20% 35%, #16a34a 0 23%, transparent 24%),
+        radial-gradient(ellipse at 80% 55%, #22c55e 0 23%, transparent 24%),
+        radial-gradient(ellipse at 30% 78%, #15803d 0 22%, transparent 23%);
 
-    box-shadow: 0 0 1.2vmin rgba(74, 222, 128, 0.25);
+    opacity: 0.95;
 }
 
-.flower__line__leaf--1 {
-    transform: rotate(70deg) rotateY(30deg);
-    animation: blooming-leaf-right var(--fl-speed) 1.6s backwards;
-}
-
-.flower__line__leaf--2 {
-    top: 45%;
-    transform: rotate(70deg) rotateY(30deg);
-    animation: blooming-leaf-right var(--fl-speed) 1.4s backwards;
-}
-
-.flower__line__leaf--3,
-.flower__line__leaf--4 {
-    left: -460%;
-    top: 12%;
-
-    border-top-right-radius: 0;
-    border-bottom-left-radius: 0;
-    border-top-left-radius: var(--h);
-    border-bottom-right-radius: var(--h);
-
-    transform: rotate(-70deg) rotateY(30deg);
-    animation: blooming-leaf-left var(--fl-speed) 1.2s backwards;
-}
-
-.flower__line__leaf--4 {
-    top: 40%;
-}
-
-
-/* These animations keep the plants gently moving so the revealed nature feels alive. */
-@keyframes moving-flower-1 {
+/* These animations keep the revealed plants gently moving so the page feels alive. */
+@keyframes plant-sway {
     0%, 100% {
-        transform: translateX(-50%) rotate(2deg);
+        transform: translateX(-50%) rotate(5deg);
     }
 
     50% {
-        transform: translateX(-50%) rotate(-2deg);
+        transform: translateX(-50%) rotate(-3deg);
     }
 }
-
-@keyframes moving-flower-2 {
-    0%, 100% {
-        transform: translateX(-50%) rotate(18deg) scale(0.85);
-    }
-
-    50% {
-        transform: translateX(-50%) rotate(14deg) scale(0.85);
-    }
-}
-
-@keyframes moving-flower-3 {
-    0%, 100% {
-        transform: translateX(-50%) rotate(-15deg) scale(0.9);
-    }
-
-    50% {
-        transform: translateX(-50%) rotate(-19deg) scale(0.9);
-    }
-}
-
-@keyframes grass-sway {
-    0%, 100% {
-        scale: 1;
-    }
-
-    50% {
-        scale: 1.05;
-    }
-}
-
-
-/* These animations reveal plant elements as if they are growing into view. */
-@keyframes grow-flower-tree {
-    0% {
-        height: 0;
-        border-radius: 1vmin;
-    }
-}
-
-@keyframes blooming-flower {
-    0% {
-        transform: scale(0);
-    }
-}
-
-@keyframes blooming-leaf-right {
-    0% {
-        transform-origin: left;
-        transform: rotate(70deg) rotateY(30deg) scale(0);
-    }
-}
-
-@keyframes blooming-leaf-left {
-    0% {
-        transform-origin: right;
-        transform: rotate(-70deg) rotateY(30deg) scale(0);
-    }
-}
-
 
 /* This pauses animations briefly on load so the first reveal feels smoother. */
 .not-loaded * {
