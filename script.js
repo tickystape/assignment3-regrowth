@@ -1,4 +1,4 @@
-/* This starts the plant animations shortly after loading so the page does not appear too abruptly. */
+/* This starts the plant animations shortly after loading so the scene does not appear too abruptly. */
 window.onload = function () {
     setTimeout(function () {
         document.body.classList.remove("not-loaded");
@@ -6,7 +6,7 @@ window.onload = function () {
 };
 
 
-/* This fades the intro text out shortly after the user begins interacting so they have time to read it first. */
+/* This fades the intro text after the user begins interacting, giving them time to read the opening message first. */
 const introText = document.getElementById("intro-text");
 
 let introHidden = false;
@@ -22,7 +22,7 @@ document.addEventListener("mousemove", function () {
 });
 
 
-/* This moves the soft green cursor glow around the page to suggest hidden growth beneath the surface. */
+/* This moves the soft green glow with the cursor to suggest hidden growth beneath the digital surface. */
 const cursorGrowth = document.getElementById("cursor-growth");
 
 document.addEventListener("mousemove", function (event) {
@@ -31,7 +31,7 @@ document.addEventListener("mousemove", function (event) {
 });
 
 
-/* This keeps each hover zone active for a while after the cursor leaves, making the plant reveal feel more like lingering regrowth. */
+/* This keeps each revealed hotspot visible for a few seconds after hover, making the regrowth feel lingering. */
 const growthZones = document.querySelectorAll(".growth-zone");
 
 growthZones.forEach(function (zone) {
