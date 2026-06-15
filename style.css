@@ -207,3 +207,131 @@ body {
     transform: scale(1.3) rotate(18deg);
 }
 
+/* These hover zones are invisible areas that reveal glowing organic structures when explored by the user. */
+.growth-zone {
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+}
+
+/* These positions spread the interactions naturally across the screen. */
+.zone-one {
+    top: 12%;
+    left: 10%;
+}
+
+.zone-two {
+    top: 38%;
+    left: 42%;
+}
+
+.zone-three {
+    bottom: 10%;
+    right: 14%;
+}
+
+
+/* These glowing flowers are inspired by bioluminescent plant forms and remain hidden until hovered. */
+.flower {
+    position: absolute;
+
+    width: 120px;
+    height: 220px;
+
+    left: 50%;
+    bottom: 0;
+
+    transform:
+        translateX(-50%)
+        scale(0.2);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.9s ease,
+        transform 1.2s ease;
+}
+
+
+/* Hovering reveals and grows the flower shape organically from the environment. */
+.growth-zone:hover .flower {
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        scale(1);
+}
+
+
+/* This creates the glowing flower head. */
+.flower-light {
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    left: 50%;
+    top: 0;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(187, 247, 208, 1),
+            rgba(74, 222, 128, 0.85),
+            rgba(34, 197, 94, 0.1)
+        );
+
+    filter: blur(10px);
+
+    box-shadow:
+        0 0 40px rgba(74, 222, 128, 0.7),
+        0 0 80px rgba(34, 197, 94, 0.45);
+}
+
+
+/* This creates the glowing plant stem. */
+.flower-line {
+    position: absolute;
+
+    width: 4px;
+    height: 180px;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(20, 83, 45, 0),
+            rgba(34, 197, 94, 1),
+            rgba(187, 247, 208, 1)
+        );
+
+    box-shadow:
+        0 0 18px rgba(74, 222, 128, 0.6);
+}
+
+
+/* These variations stop the flowers from looking duplicated. */
+.flower-two {
+    transform:
+        translateX(-50%)
+        scale(0.2)
+        rotate(-12deg);
+}
+
+.flower-three {
+    transform:
+        translateX(-50%)
+        scale(0.2)
+        rotate(10deg);
+}
