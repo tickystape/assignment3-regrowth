@@ -25,16 +25,13 @@ document.addEventListener("mousemove", function (event) {
 });
 
 
-/* This keeps each revealed hotspot visible and updates the counter when users discover new growth areas. */
+/* This keeps discovered hotspots permanently visible and updates the counter when new growth is found. */
 const growthZones = document.querySelectorAll(".growth-zone");
 
 let revealedCount = 0;
 
 growthZones.forEach(function (zone) {
-    let timer;
-
     zone.addEventListener("mouseenter", function () {
-        clearTimeout(timer);
         zone.classList.add("active");
 
         if (!zone.classList.contains("revealed")) {
@@ -42,11 +39,5 @@ growthZones.forEach(function (zone) {
             revealedCount = revealedCount + 1;
             revealCounter.textContent = revealedCount + " / " + growthZones.length + " revealed";
         }
-    });
-
-    zone.addEventListener("mouseleave", function () {
-        timer = setTimeout(function () {
-            zone.classList.remove("active");
-        }, 6500);
     });
 });
