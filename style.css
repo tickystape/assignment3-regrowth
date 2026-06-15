@@ -247,3 +247,23 @@ body {
         scale: 0.85;
     }
 }
+
+/* This subtle counter gives users feedback without making the prototype feel like a normal website interface. */
+.reveal-counter {
+    position: fixed;
+    left: 24px;
+    bottom: 22px;
+    z-index: 12;
+
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.reveal-counter.visible {
+    opacity: 1;
+}
