@@ -1,4 +1,4 @@
-/* This fades the intro text after the user begins interacting, giving them time to read the opening message first. */
+/* Fades the intro text after the user begins interacting, giving them time to read the opening message first before exploring the rest of the page. */
 const introText = document.getElementById("intro-text");
 const revealCounter = document.getElementById("reveal-counter");
 
@@ -16,7 +16,7 @@ document.addEventListener("mousemove", function () {
 });
 
 
-/* This moves the soft green glow with the cursor to suggest hidden growth beneath the digital surface. */
+/* This attaches the soft green glow with the cursor. */
 const cursorGrowth = document.getElementById("cursor-growth");
 
 document.addEventListener("mousemove", function (event) {
@@ -25,7 +25,7 @@ document.addEventListener("mousemove", function (event) {
 });
 
 
-/* This keeps discovered hotspots permanently visible and updates the counter when new growth is found. */
+/* Keeps discovered hotspots permanently visible, also updates the counter when new growth is found. */
 const growthZones = document.querySelectorAll(".growth-zone");
 
 let revealedCount = 0;
