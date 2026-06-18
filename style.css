@@ -1,7 +1,10 @@
 /* Video References:
-https://www.youtube.com/watch?v=asMHYCnMb-Q Dynamic Plants Tutorial, didn't end up using too much coz too complicated lol */
+https://www.youtube.com/watch?v=asMHYCnMb-Q Dynamic Plants Tutorial, used more as initial inspiration but didn't end up using too much coz too complicated lol
+https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Images/Using_gradients CSS gradient effects
+https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event Mouse movement effect 
+https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/shape How to make custom and curved shapes, used for grass blades etc */
 
-/* This sets the dark, quiet base for the prototype so the green growth stands out when uncovered. */
+/* This sets the dark, quiet base for the prototype, meaning the green growth stands out when the user uncovers it. */
 body {
     min-height: 100vh;
     overflow: hidden;
@@ -12,7 +15,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* This keeps the opening text centered, subtle, and cinematic before the user begins exploring. */
+/* Centralises the title, keeping it subtle, and cinematic before the user begins exploring. */
 .intro {
     position: fixed;
     top: 50%;
@@ -46,7 +49,7 @@ body {
     transform: translate(-50%, -55%);
 }
 
-/* This soft cursor glow gives constant feedback and hints that the page can be explored. */
+/* Creates a soft cursor glow, giving feedback and suggesting to the user that the page can be explored. */
 #cursor-growth {
     position: fixed;
     width: 220px;
@@ -61,7 +64,7 @@ body {
     filter: blur(34px);
 }
 
-/* This full-screen layer holds the hidden hover zones. */
+/* Full-screen layer, holds the hidden "hover zones". */
 .growth-field {
     position: fixed;
     inset: 0;
@@ -82,7 +85,7 @@ body {
 .zone-four { right: 18%; top: 32%; }
 .zone-five { right: 8%; bottom: 12%; }
 
-/* This patch starts hidden and grows into view on hover, making the interaction feel like uncovering nature. */
+/* This patch starts hidden and grows into view on hover, making the interaction feel like the user is uncovering nature. */
 .growth-patch {
     position: absolute;
     left: 50%;
@@ -107,7 +110,7 @@ body {
     transform: translateX(-50%) scale(1);
 }
 
-/* These grass blades use curved borders, which gives a natural shape without complex copied code. */
+/* See reference above. Created grass blades using curved borders, which gives a natural shape. */
 .blade {
     position: absolute;
     bottom: 20px;
@@ -140,7 +143,7 @@ body {
     transform: rotate(28deg) scaleX(-1);
 }
 
-/* These leaf shapes add variety and make each revealed patch feel more organic. */
+/* Creates leaf shapes and adds a bit of variety to make each revealed patch feel more organic. */
 .leaf {
     position: absolute;
     bottom: 52px;
@@ -166,7 +169,7 @@ body {
     transform: rotate(28deg) scaleX(-1);
 }
 
-/* These moss circles create a soft ground layer so the plants feel connected to the surface. */
+/* These moss circles create a soft ground layer. */
 .moss {
     position: absolute;
     bottom: 18px;
@@ -188,7 +191,7 @@ body {
     right: 38px;
 }
 
-/* These variations stop the five hotspots looking copied and make the page feel more natural. */
+/* These subtle variations stop the five hotspots looking copied and make the page feel a bit more natural. */
 .zone-two .growth-patch {
     transform: translateX(-50%) scale(0.35) rotate(-8deg);
 }
@@ -225,7 +228,7 @@ body {
     transform: translateX(-50%) scale(0.85) rotate(-6deg);
 }
 
-/* This subtle animation keeps the growth alive without making the prototype technically unrealistic. */
+/* Adds small idle animations to keep the growth "alive". */
 @keyframes sway {
     0%, 100% {
         translate: 0 0;
@@ -236,7 +239,7 @@ body {
     }
 }
 
-/* This improves the layout on smaller screens. */
+/* Improves the layout on smaller mobile screens. */
 @media (max-width: 700px) {
     .growth-zone {
         width: 170px;
@@ -248,7 +251,7 @@ body {
     }
 }
 
-/* This subtle counter gives users feedback without making the prototype feel like a normal website interface. */
+/* Adds a subtle counter in the bottom left corner, giving users feedback without making the prototype feel like a normal website interface. */
 .reveal-counter {
     position: fixed;
     left: 24px;
@@ -268,7 +271,7 @@ body {
     opacity: 1;
 }
 
-/* Adds a gentle wobble to discovered plant patches, so revealed growth feels alive rather than static. */
+/* Subtle wobble to discovered plant patches, so revealed growth feels alive rather than static. */
 .growth-zone.active .growth-patch {
     animation: patch-wobble 4s ease-in-out infinite;
 }
@@ -283,7 +286,7 @@ body {
     }
 }
 
-/* Small floating particles to add atmosphere without making the interaction too complex. */
+/* Small floating particles to add atmosphere but not overcomplicating the experience. */
 .particles {
     position: fixed;
     inset: 0;
@@ -359,7 +362,7 @@ body {
     }
 }
 
-/* This gradually changes the atmosphere as more nature is discovered. */
+/* Gradually changes the atmosphere as more nature is discovered. */
 body.more-growth {
     background:
         radial-gradient(circle at center, rgba(34, 197, 94, 0.16), transparent 42%),
